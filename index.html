@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kedai Rasa — Menu & Pesan</title>
+  <meta name="description" content="Kedai Rasa: menu lengkap, pemesanan, dan lokasi.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-animated" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="#"> <div class="logo">KR</div> <div class="brand-text"><strong>Kedai Rasa</strong><span class="tag">Kopi & Kue Rumah</span></div></a>
+      <nav class="navlinks">
+        <a href="#menu">Menu</a>
+        <a href="#order">Pesan</a>
+        <a href="#contact" class="btn-outline">Lihat Lokasi</a>
+      </nav>
+      <button class="menu-toggle" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Menu Lengkap Kedai Rasa</h1>
+      <p class="lead">Kopi, minuman spesial, kue rumahan — pesan online atau datang langsung.</p>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <h2>Pilihan Kami</h2>
+      <div class="menu-grid">
+        <!-- Item 1 -->
+        <article class="menu-card" data-name="Espresso" data-price="22000">
+          <img src="eks.jpg" alt="Espresso">
+          <div class="meta">
+            <h3>Espresso</h3>
+            <p>Shot kuat dan aromatik.</p>
+            <div class="row">
+              <div class="price">Rp22.000</div>
+              <button class="btn add-btn">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="menu-card" data-name="Cappuccino" data-price="38000">
+          <img src="cp.jpg" alt="Cappuccino">
+          <div class="meta">
+            <h3>Cappuccino</h3>
+            <p>Espresso + susu foam.</p>
+            <div class="row">
+              <div class="price">Rp38.000</div>
+              <button class="btn add-btn">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="menu-card" data-name="Latte" data-price="40000">
+          <img src="lt.jpg" alt="Latte">
+          <div class="meta">
+            <h3>Latte</h3>
+            <p>Espresso + susu creamy.</p>
+            <div class="row">
+              <div class="price">Rp40.000</div>
+              <button class="btn add-btn">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="menu-card" data-name="Matcha Latte" data-price="42000">
+          <img src="mch.jpg" alt="Matcha">
+          <div class="meta">
+            <h3>Matcha Latte</h3>
+            <p>Premium Uji matcha.</p>
+            <div class="row">
+              <div class="price">Rp42.000</div>
+              <button class="btn add-btn">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="menu-card" data-name="Kue Coklat" data-price="45000">
+          <img src="ckt.jpg" alt="Kue Coklat">
+          <div class="meta">
+            <h3>Kue Coklat</h3>
+            <p>Moist homemade.</p>
+            <div class="row">
+              <div class="price">Rp45.000</div>
+              <button class="btn add-btn">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article class="menu-card" data-name="Cheesecake" data-price="48000">
+          <img src="rti.jpg" alt="Cheesecake">
+          <div class="meta">
+            <h3>Cheesecake</h3>
+            <p>Classic New York.</p>
+            <div class="row">
+              <div class="price">Rp48.000</div>
+              <button class="btn add-btn">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="order" class="order-panel">
+      <h2>Keranjang</h2>
+      <div id="cart" class="cart">
+        <p class="empty">Keranjang kosong — tambahkan item dari menu.</p>
+        <ul id="cart-items" class="cart-items"></ul>
+      </div>
+
+      <div class="cart-footer">
+        <div class="total">Total: <span id="total">Rp 0</span></div>
+        <div class="cart-actions">
+          <a id="viewLoc" class="btn-outline" href="https://maps.app.goo.gl/4AzVrkMhN8kpkG2P6" target="_blank">Lihat Lokasi</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Jam Operasional</h2>
+      <p>wonodadi • 08:00 — 21:00</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>© 2025 Kedai Rasa</div>
+      <div class="socials">Instagram • Facebook • TikTok</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple cart system
+    const addButtons = document.querySelectorAll('.add-btn');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartEl = document.getElementById('cart');
+    const totalEl = document.getElementById('total');
+    const checkoutWa = document.getElementById('checkoutWa');
+
+    let cart = {}; // { name: {price, qty} }
+    const phoneNumber = '628123456789'; // replace with your WA number (no + or 0)
+
+    function formatRupiah(num){ return 'Rp ' + num.toLocaleString('id-ID'); }
+
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      const entries = Object.entries(cart);
+      if(entries.length === 0){
+        cartEl.querySelector('.empty').style.display = 'block';
+        totalEl.innerText = formatRupiah(0);
+        checkoutWa.href = '#';
+        return;
+      }
+      cartEl.querySelector('.empty').style.display = 'none';
+      let total = 0;
+      entries.forEach(([name, data]) =>{
+        const li = document.createElement('li');
+        li.className = 'cart-row';
+        li.innerHTML = `
+          <div class="left"><strong>${name}</strong><div class="muted">${formatRupiah(data.price)} each</div></div>
+          <div class="right">
+            <button class="qty-btn" data-action="dec">−</button>
+            <span class="qty">${data.qty}</span>
+            <button class="qty-btn" data-action="inc">+</button>
+            <div class="subtotal">${formatRupiah(data.qty * data.price)}</div>
+            <button class="remove" data-name="${name}">✕</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(li);
+        total += data.qty * data.price;
+      });
+      totalEl.innerText = formatRupiah(total);
+      // prepare WA message
+      let message = 'Pesanan%20dari%20Kedai%20Rasa:%0A';
+      entries.forEach(([name, data]) =>{
+        message += `- ${encodeURIComponent(name)}%20x${data.qty}%20= ${encodeURIComponent(formatRupiah(data.qty*data.price))}%0A`;
+      });
+      message += `%0ATotal:%20${encodeURIComponent(formatRupiah(total))}`;
+      checkoutWa.href = `https://wa.me/${phoneNumber}?text=${message}`;
+    }
+
+    function addToCart(name, price){
+      if(cart[name]) cart[name].qty += 1;
+      else cart[name] = {price: price, qty: 1};
+      renderCart();
+    }
+
+    addButtons.forEach(btn =>{
+      btn.addEventListener('click', (e)=>{
+        const card = e.target.closest('.menu-card');
+        const name = card.dataset.name;
+        const price = parseInt(card.dataset.price);
+        addToCart(name, price);
+      });
+    });
+
+    // delegate cart actions
+    cartItemsEl.addEventListener('click', (e)=>{
+      const target = e.target;
+      if(target.matches('.qty-btn')){
+        const row = target.closest('.cart-row');
+        const name = row.querySelector('.left strong').innerText;
+        if(target.dataset.action === 'inc') cart[name].qty += 1;
+        else{ cart[name].qty -= 1; if(cart[name].qty <= 0) delete cart[name]; }
+        renderCart();
+      }
+      if(target.matches('.remove')){
+        const name = target.dataset.name;
+        delete cart[name];
+        renderCart();
+      }
+    });
+
+    // initial render
+    renderCart();
+  </script>
+</body>
+</html>
